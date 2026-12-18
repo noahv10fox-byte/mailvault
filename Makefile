@@ -12,7 +12,7 @@ endif
 
 CFLAGS += -D_GNU_SOURCE
 
-LIB_SRCS := src/util.c src/tls.c src/store.c src/queue.c src/smtp.c src/imap.c src/server.c
+LIB_SRCS := src/util.c src/tls.c src/store.c src/queue.c src/smtp.c src/imap.c src/imap_fetch.c src/imap_search.c src/server.c
 LIB_OBJS := $(patsubst src/%.c,$(BUILD)/%.o,$(LIB_SRCS))
 ALL_OBJS := $(LIB_OBJS) $(BUILD)/main.o
 
@@ -23,7 +23,7 @@ all: mailvault
 mailvault: $(ALL_OBJS)
 	$(CC) $(CFLAGS) $(ALL_OBJS) -o mailvault $(LDFLAGS)
 
-$(BUILD)/%.o: src/%.c include/mailvault.h src/mv_internal.h src/tls.h | $(BUILD)
+$(BUILD)/%.o: src/%.c include/mailvault.h src/mv_internal.h src/tls.h src/imap_internal.h | $(BUILD)
 	$(CC) $(CFLAGS) -c $< -o $@
 
 $(BUILD):
