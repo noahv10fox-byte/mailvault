@@ -397,7 +397,6 @@ static void test_queue(const char *dir) {
 int main(void) {
     test_sha256();
     test_base64();
-    test_sha256();
     test_names_and_addr();
     test_headers();
     char *d1 = make_tmpdir("u");

@@ -37,7 +37,7 @@ $(BUILD)/test_fuzz: tests/test_fuzz.c $(LIB_OBJS) | $(BUILD)
 
 test: mailvault $(BUILD)/test_mailvault
 	./$(BUILD)/test_mailvault
-	./tests/integration.sh ./mailvault
+	bash tests/integration.sh ./mailvault
 
 fuzz: $(BUILD)/test_fuzz
 	./$(BUILD)/test_fuzz 400
