@@ -1,1 +1,5 @@
+build/
+build-asan/
 mailvault
+*.o
+mailvault-data/
